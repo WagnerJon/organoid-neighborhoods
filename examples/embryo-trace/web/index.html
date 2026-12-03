@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Embryo Trace · Cell lineage and contact explorer</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="data.js"></script>
+<script defer src="viewer.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header class="masthead">
+  <div class="brand"><span class="mark" aria-hidden="true">✣</span> Embryo Trace</div>
+  <div class="status"><span class="sample"><i></i> Synthetic demo data</span><span id="backend">Local demo</span></div>
+</header>
+<main>
+  <div class="intro"><h1>Follow a cell’s lineage.</h1><p>Explore cell divisions and contacts in a developing <em>C. elegans</em> embryo.</p></div>
+  <div class="workspace">
+    <section class="panel viewer-panel" aria-label="Embryo viewer">
+      <div class="panel-header">
+        <div><h2>Embryo viewer</h2><p id="frame-summary"></p></div>
+        <select id="sample" aria-label="Embryo to view"></select>
+      </div>
+      <div class="scene">
+        <canvas id="embryo" aria-label="Interactive 3D embryo. Use arrow keys to rotate. Select a cell with the controls below." tabindex="0"></canvas>
+        <div id="selection" class="scene-tag"></div>
+        <button type="button" id="reset-view" class="reset">Reset view</button>
+        <span class="orbit-hint">Drag to rotate · Scroll to zoom</span>
+      </div>
+      <div class="timeline">
+        <button type="button" id="play" aria-label="Play timeline">▶</button>
+        <div id="frames" class="frames" aria-label="Time points"></div>
+      </div>
+      <div class="cells"><span>Cells in frame</span><div id="cells"></div></div>
+    </section>
+    <section class="panel query-panel" aria-labelledby="contact-title">
+      <div class="panel-header"><div><h2 id="contact-title">Trace a contact</h2><p>Find when a daughter first touches a target lineage.</p></div></div>
+      <form id="query">
+        <div class="pair">
+          <label>Parent cell<select id="parent"></select></label>
+          <label>Target lineage<select id="target"></select></label>
+        </div>
+        <label class="threshold">Minimum contact area <output id="area-label" for="minimum"></output>
+          <input id="minimum" type="range" min="0" max="1.4" step="0.05" value="0">
+        </label>
+        <button type="submit" class="primary">Find contacts <span aria-hidden="true">↗</span></button>
+      </form>
+      <section class="result" id="result" aria-live="polite"></section>
+      <section class="compare" aria-labelledby="compare-title">
+        <h3 id="compare-title">Compare embryos</h3>
+        <div id="comparison"></div>
+      </section>
+      <details><summary>View Cypher query</summary><pre id="cypher"></pre></details>
+    </section>
+  </div>
+</main>
+</body>
+</html>
