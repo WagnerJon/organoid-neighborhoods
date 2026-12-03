@@ -1,0 +1,4 @@
+{
+  "members": "MATCH (o:Organoid)-[:CONTAINS]->(c:Cell)\nRETURN o.id AS sample, c.id AS id, c.volume AS volume,\n       c.sphericity AS sphericity, c.elongation AS elongation,\n       c.sh_degree_1 AS sh_degree_1, c.sh_degree_2 AS sh_degree_2, c.sh_degree_3 AS sh_degree_3\nORDER BY sample, id",
+  "edges": "MATCH (o:Organoid)-[:CONTAINS]->(a:Cell)-[r:CENTROID_DISTANCE]->(b:Cell)\nRETURN o.id AS sample, a.id AS source, b.id AS target, r.um AS distance\nORDER BY sample, source, target"
+}
