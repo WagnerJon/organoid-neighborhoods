@@ -1,0 +1,8 @@
+dataset,measurement_set,sample,object,metric,unit,value
+Synthetic outlines,Manual,Field 1,A,perimeter,µm,10
+Synthetic outlines,Manual,Field 1,B,perimeter,µm,20
+Synthetic outlines,Manual,Field 2,A,perimeter,µm,24
+Synthetic outlines,Automated,Field 1,A,perimeter,µm,12
+Synthetic outlines,Automated,Field 1,B,perimeter,µm,19
+Synthetic outlines,Automated,Field 2,C,perimeter,µm,30
+Synthetic second lab,Manual,Field 1,A,perimeter,µm,15
