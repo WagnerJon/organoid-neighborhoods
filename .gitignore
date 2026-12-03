@@ -1,0 +1,9 @@
+__pycache__/
+embryo.rl*
+.DS_Store
+
+organoid/morphology-*.rl
+!organoid/morphology-c7fd7b2e189efe59.rl
+organoid/atlas-*.rl
+!organoid/atlas-c0498f52b19b.rl
+OrganoidNeighborhoods.zip
